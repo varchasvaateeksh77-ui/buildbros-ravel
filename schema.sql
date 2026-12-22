@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS demo_orders (id TEXT PRIMARY KEY, request_key TEXT UNIQUE NOT NULL, payload TEXT NOT NULL, receipt TEXT NOT NULL, created_at INTEGER NOT NULL); CREATE INDEX IF NOT EXISTS demo_orders_created ON demo_orders(created_at);
