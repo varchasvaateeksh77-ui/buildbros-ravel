@@ -1,4 +1,4 @@
-const CATALOG={world:{name:'The World',pence:14500},cobalt:{name:'The Cobalt',pence:11500}},SIZES=['XS','S','M','L','XL'],SHIPPING={collection:0,tracked:400},DAY=86400,TTL=30*DAY,KEY=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+const CATALOG={oat:{name:'ROLL · Oat',pence:16500},trim:{name:'TRIM · Tarn & Spey Blue',pence:16500}},SIZES=['One size'],SHIPPING={collection:0,tracked:400},DAY=86400,TTL=30*DAY,KEY=/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 const send=(status,body)=>new Response(JSON.stringify(body),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'}});
 export default {async fetch(req,env){const u=new URL(req.url);if(!u.pathname.startsWith('/api/'))return env.ASSETS.fetch(req);try{
 if(!env.RAVEL_ORDERS)return send(503,{error:'The order desk is unavailable. Your bag has been kept.'});

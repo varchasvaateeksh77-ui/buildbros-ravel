@@ -1,17 +1,12 @@
-# Ravel
+# From Hill to Hem: RYVOAN
+Independent, uncommissioned Build Bros portfolio study. No relationship or affiliation with RYVOAN. The original red-yarn world film and abstract SVG swatches are illustrative; they do not depict the actual merchandise. All real transactions happen on the maker’s official site. The sample order API takes no personal information or payment and cannot submit an order to RYVOAN.
 
-A Build Bros showcase for a fictional knitwear label. The scroll film, original artwork, embedded fonts and inline interface remain in one HTML page. The two product rows now offer a size guide and shopping bag. The shop supports changing sizes, quantity, removing items, persistence after reload, sample checkout, delivery choices, and downloading or reopening a receipt.
+## Primary sources, checked 22 December 2026
+- https://www.ryvoanknit.co.uk/about — maker Kirsty Campbell, Edinburgh studio, wool milled in Scotland.
+- https://www.ryvoanknit.co.uk/shop/p/trim-jumper-rust-bramble — TRIM, Tarn & Spey Blue, £165; one size.
+- https://www.ryvoanknit.co.uk/shop/p/trim-jumper-rust-bramble-pjftx-w4868-32dy3-cwetg — ROLL, Oat, £165; one size.
+- https://www.ryvoanknit.co.uk/size-guid — both: length 59 cm, pit to pit 63 cm, neck to cuff 67 cm.
+Prices on the product pages took precedence over the older collection listing. No original RYVOAN photographs, logos, selling claims or stock count are used.
 
-## What is real?
-
-The bag and pricing are functional. Orders are validated and recorded by a Cloudflare Pages Function in D1, with unique references and idempotent retries. Receipts are readable only with the matching private key retained on the buyer’s device. No name, email, address or card data is requested. This is explicitly a showcase shop: no payment is taken and no goods ship. The order interface offers collection or tracked delivery only as sample pricing options. Do not use it to process real-world sales.
-
-## Run or deploy
-
-1. Run `sh prepare-media.sh` (requires curl and FFmpeg) to reproduce the AVC fallback from the original film. The original HEVC source is referenced directly by the page. Byte-identical local copies in `media/` cover slow source CDN connections. Reduced-motion and missing-frame-callback modes do not request either film.
-2. Configure a Cloudflare Pages project with a D1 binding named `RAVEL_ORDERS`. Initialize the bound database with `schema.sql`.
-3. Publish `index.html`, `ravel-avc.mp4`, `media/`, `_worker.js`, and `_routes.json` at the project root. The function handles only `/api/*` paths. A plain static server supports the storefront and bag preview, but cannot submit an order without the API.
-
-## Order data
-
-Price and delivery totals are calculated on the server, not accepted from the client. A matching retry returns the same receipt. A different payload with the same key is refused. Only the most recent three receipt references are kept on a device; server records expire after 30 days and expired rows are cleaned when new orders arrive. The sample service caps order quantities and daily requests that create records.
+## Deployment
+Static CF Pages with advanced worker _worker.js, _routes.json for /api/* and a D1 binding RAVEL_ORDERS with schema.sql applied. Existing project buildbros-ravel. Local H.264 film ravel-avc.mp4 is available in the complete package; see repository script for reproduction. Sample bag stays on device; server receipts expire after 30 days, accessible only to holder of the local bearer credential.
